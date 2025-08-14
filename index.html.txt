@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Посібник для Discrod Moderators GTA V</title>
+    <style>
+        :root {
+            --bg-color: #0c0c15;
+            --sidebar-color: #161623;
+            --panel-color: #1e2445;
+            --card-color: #262c4a;
+            --text-color: #c0c0e0;
+            --neon-blue: #40b0ff;
+            --neon-purple: #9b5afc;
+            --neon-green: #30e010;
+            --link-color: #40b0ff;
+            --button-active-color: #6200ee;
+        }
+
+        body.light-theme {
+            --bg-color: #f0f2f5;
+            --sidebar-color: #ffffff;
+            --panel-color: #e9ecef;
+            --card-color: #dee2e6;
+            --text-color: #333333;
+            --accent-color: #6200ee;
+            --link-color: #007bff;
+            --button-active-color: #0056b3;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            width: 100vw;
+            transition: background-color 0.3s ease;
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 300px;
+            background-color: var(--sidebar-color);
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-sizing: border-box;
+            position: relative;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar-title {
+            font-size: 1.5em;
+            color: var(--neon-purple);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 5px var(--neon-purple);
+            animation: pulse-neon 2s infinite alternate;
+        }
+
+        @keyframes pulse-neon {
+            from { text-shadow: 0 0 5px var(--neon-purple); }
+            to { text-shadow: 0 0 10px var(--neon-purple); }
+        }
+
+        .nav-link {
+            background-color: var(--panel-color);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1em;
+            text-decoration: none;
+            display: block;
+            border: 1px solid transparent;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--button-active-color);
+            color: #ffffff;
+            box-shadow: 0 0 10px var(--neon-purple);
+            border-color: var(--neon-purple);
+        }
+
+        .nav-link.active {
+            background-color: var(--neon-purple);
+            color: #ffffff;
+            box-shadow: 0 0 15px var(--neon-purple);
+            border-color: var(--neon-blue);
+            text-shadow: 0 0 5px #fff;
+        }
+
+        .dropdown {
+            position: relative;
+            display: block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--panel-color);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 1;
+            border-radius: 6px;
+            top: 0;
+            left: 100%;
+            margin-left: 10px;
+            flex-direction: column;
+            padding: 5px;
+            border: 1px solid var(--neon-blue);
+        }
+
+        .dropdown-content .nav-link {
+            background-color: transparent;
+            padding: 10px 15px;
+            border: none;
+        }
+
+        .dropdown-content .nav-link:hover {
+            background-color: var(--neon-blue);
+            color: #ffffff;
+            box-shadow: none;
+            border: none;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: flex;
+        }
+
+        #theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--panel-color);
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #theme-toggle:hover {
+            background-color: var(--neon-blue);
+            color: #ffffff;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .content-area {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: calc(100% - 300px);
+            box-sizing: border-box;
+            margin-left: 300px;
+        }
+
+        .content-section {
+            display: none;
+            background-color: var(--sidebar-color);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-blue);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: var(--neon-blue);
+            font-size: 1.8em;
+            border-bottom: 2px solid var(--neon-blue);
+            padding-bottom: 10px;
+            margin-top: 0;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        .moderator-panel {
+            background-color: var(--panel-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+        
+        .icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        
+        .panel-title {
+            font-size: 1.6em;
+            margin: 0;
+        }
+        
+        .moderator-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .moderator-card {
+            background-color: var(--card-color);
+            border-radius: 6px;
+            padding: 12px 15px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        .moderator-name {
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .moderator-stats {
+            font-size: 0.9em;
+            color: #a0a0a0;
+        }
+        
+        .moderator-stats p {
+            margin: 3px 0;
+        }
+
+        .home-content {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .home-content h2 {
+            color: var(--neon-blue);
+            font-size: 2.5em;
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+            animation: pulse-blue 3s infinite alternate;
+        }
+        
+        @keyframes pulse-blue {
+            from { text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue); }
+            to { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+        }
+
+        .home-content p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .tip-of-the-day {
+            margin-top: 40px;
+            font-style: italic;
+            background-color: var(--panel-color);
+            padding: 15px;
+            border-radius: 8px;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+            border: 1px solid var(--neon-green);
+        }
+        
+        .tip-of-the-day h3 {
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        .regulations-content h3 {
+            color: var(--neon-purple);
+            border-bottom: 1px solid var(--card-color);
+            padding-bottom: 5px;
+            margin-top: 20px;
+            font-size: 1.5em;
+            text-shadow: 0 0 3px var(--neon-purple);
+        }
+        .regulations-content ol, .regulations-content ul {
+            margin-left: 20px;
+            padding: 0;
+            list-style-position: inside;
+        }
+        .regulations-content li {
+            margin-bottom: 10px;
+        }
+
+        .punishment-system h3 {
+            color: var(--neon-purple);
+            font-size: 1.5em;
+            margin-top: 25px;
+            border-bottom: 1px solid var(--card-color);
+            padding-bottom: 5px;
+            text-shadow: 0 0 3px var(--neon-purple);
+        }
+        .punishment-system ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+        .punishment-system li {
+            margin-bottom: 8px;
+        }
+
+        .commands-section h3 {
+            color: var(--neon-purple);
+            font-size: 1.5em;
+            margin-top: 25px;
+            border-bottom: 1px solid var(--card-color);
+            padding-bottom: 5px;
+            text-shadow: 0 0 3px var(--neon-purple);
+        }
+        .commands-section ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        .commands-section li {
+            margin-bottom: 8px;
+        }
+        .command-example {
+            background-color: #333;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .social-media-content p {
+            font-size: 1.2em;
+        }
+        .social-media-content a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 0 0 3px var(--link-color);
+        }
+        .social-media-content a:hover {
+            text-decoration: underline;
+        }
+
+        .team-list {
+            list-style-type: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .team-member-card {
+            background-color: var(--card-color);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .team-member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+        
+        .team-member-card h3 {
+            color: var(--neon-blue);
+            margin: 0;
+            font-size: 1.2em;
+            text-shadow: 0 0 3px var(--neon-blue);
+        }
+
+        footer {
+            background-color: var(--sidebar-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.5);
+            margin-left: 300px;
+            width: calc(100% - 300px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h1 class="sidebar-title">Навігація</h1>
+        <a href="#" class="nav-link active" data-target="home">Головна</a>
+        <a href="#" class="nav-link" data-target="activity">Активність модераторів</a>
+        
+        <div class="dropdown">
+            <a href="#" class="nav-link">Скрипт оновлення</a>
+            <div class="dropdown-content">
+                <a href="#" class="nav-link" data-target="script-19">Скрипт оновлення 1.9</a>
+                <a href="#" class="nav-link" data-target="script-18">Скрипт оновлення 1.8</a>
+                <a href="#" class="nav-link" data-target="script-17">Скрипт оновлення 1.7</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <a href="#" class="nav-link">Статут модератора</a>
+            <div class="dropdown-content">
+                <a href="#" class="nav-link" data-target="statute-regulations">Статут - Регламенти</a>
+                <a href="#" class="nav-link" data-target="online-changes">Онлайн зміни</a>
+                <a href="#" class="nav-link" data-target="system-punishments">Система Доган/Покарань</a>
+                <a href="#" class="nav-link" data-target="norm-table">Таблиця норм</a>
+                <a href="#" class="nav-link" data-target="inactive-request">Заявка на неактив</a>
+                <a href="#" class="nav-link" data-target="personnel">Особовий склад</a>
+                <a href="#" class="nav-link" data-target="commands">Команди</a>
+                <a href="#" class="nav-link" data-target="regulations">Регламенти</a>
+                <a href="#" class="nav-link" data-target="faq">F.A.Q</a>
+            </div>
+        </div>
+
+        <a href="#" class="nav-link" data-target="info">Інформація</a>
+        <a href="#" class="nav-link" data-target="social-media">Соціальні мережі</a>
+        <button id="theme-toggle">Змінити тему</button>
+    </div>
+
+    <div class="content-area">
+        <div id="home" class="content-section active">
+            <div class="home-content">
+                <h2>Ласкаво просимо!</h2>
+                <p>Вітаю! В даному посібнику ви зможете відслідковувати ваш онлайн та інших модераторів. Також є багато корисної інформації для вас та підказки.</p>
+                <div class="tip-of-the-day">
+                    <h3>Порада дня:</h3>
+                    <p id="daily-tip-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="activity" class="content-section">
+            <div class="moderator-panel">
+                <div class="panel-header">
+                    <span class="icon">🏆</span>
+                    <h2 class="panel-title">Активні модератори</h2>
+                </div>
+                <div class="moderator-list">
+                    <div class="moderator-card">
+                        <span class="moderator-name">Kolya Lev</span>
+                        <div class="moderator-stats">
+                            <p>Тиждень: 120</p>
+                            <p>Час: 80 год 20 хв</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="online-changes" class="content-section">
+            <h2>Онлайн зміни</h2>
+            <p>Ось вам посилання на ваш кабінет в онлайн зміні:</p>
+            <p><a href="https://ukraine-gta-5-online.web.app/" target="_blank">https://ukraine-gta-5-online.web.app/</a></p>
+        </div>
+
+        <div id="statute-regulations" class="content-section">
+            <div class="regulations-content">
+                <h2>Статут - Регламенти</h2>
+                
+                <h3>Основні положення:</h3>
+                <ol>
+                    <li>Регламент модераторів - це документ, в якому прописані обов’язки та заборони для модераторів ДС.</li>
+                    <li>Не знання статуту не звільняє вас від відповідальності.</li>
+                    <li>Модератори діскорду - це команда яка слідкує за порушеннями правил діскорд сервера.</li>
+                    <li>Модератор - людина стримана, логічна та з холодним розсудом, яка дотримується правил поводження у колективі.</li>
+                    <li>Модератор - такий же гравець як і всі на цьому проекті. (Виключення: Тех з тегом [Тех.Під|ЗГС|ГС|М| - та інші адміністраторьскі теги)</li>
+                    <li>Модератор - не вирішує/втручається проблеми ігрового та RP-Процесу та не надає привілеї гравцям в грі. (Приклад: Замов за мене словечко у Адмінів) (Приклад: А можеш покликати адміна/дай мені номер ГА/Попроси, щоб мене тп-хнули)</li>
+                    <li>Модератор - Тільки видає покарання та попередження у Discord.</li>
+                    <li>Правила Discord серверу – це головний документ, за яким модератори видають покарання.</li>
+                    <li>Модератор повинен бути прикладом для інших учасників у поведінці та комунікації.</li>
+                </ol>
+
+                <h3>Повноваження та обов'язки:</h3>
+                <ol>
+                    <li>Модератор зобовязаний виконувати норматив (Онлайн зміни) які встановлюються Тім Лідером.</li>
+                    <li>Слідкувати за тим, щоб учасники не порушували правила сервера.</li>
+                    <li>Вживати заходів щодо учасників, які порушують правила (попередження, мьют, тимчасове або постійне блокування на сервері).</li>
+                    <li>Модератор зобов'язаний прикріпляти докази до кожного випадку покарання.</li>
+                    <li>Модератор зобов'язаний відповідати користувачам у чаті.</li>
+                    <li>Модератор зобов'язаний слідкувати за голосовими та текстовими каналами.</li>
+                    <li>Модератор має поважати своїх колег та керівників.</li>
+                    <li>Модератор має бути адекватним та стесостійким.</li>
+                    <li>Модератор зобов'язаний приймати рішення на основі фактів, а не особистих симпатій чи антипатій.</li>
+                    <li>Модератор повинен забезпечувати прозорість у своїх діях і рішеннях. Це включає документування та пояснення причин покарань.</li>
+                </ol>
+
+                <h3>Заборони:</h3>
+                <ol>
+                    <li>Модератору заборонено розповсюджувати конфіденційну інформацію учасників.</li>
+                    <li>Модератору заборонено використовувати привілеї яким їм надали у своїх цілях.</li>
+                    <li>Модератору заборонено видавати покарання без причини.</li>
+                    <li>Модератору заборонено не дотримуватись субординації з користувачами.</li>
+                    <li>Модератору заборонено ігнорувати прохання керівників.</li>
+                    <li>Модератору заборонено розкривати інформацію надану їм керівниками (особливо керівниками проекту) без їх узгодження на подачу інформації.</li>
+                    <li>Модератору заборонено перетягувати гравців з одного голосового чату в інший без їх узгодження на цю дію.</li>
+                    <li>Модератору заборонено грубо/непрофесійно/некоректно поводитись в чатах як голосових так і текстових (Отримання Чс тех підтримки)</li>
+                    <li>Модератору заборонено ігнорувати питання гравців.</li>
+                    <li>Будь-якій людині з Модераторів заборонено стояти на інших проектах на посадах</li>
+                    <li>Модератору заборонено марно тегати керівників</li>
+                </ol>
+
+                <h3>Санкції та відповідальність:</h3>
+                <ol>
+                    <li>У разі порушення цього регламенту модератор може бути підданий санкціям (штраф, попередження, зняття з посади).</li>
+                    <li>Модератор несе відповідальність за свої дії та рішення.</li>
+                    <li>У разі серйозних порушень або зловживань повноваженнями модератор може бути притягнутий до відповідальності згідно цього регламенту та правил діскорду.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="system-punishments" class="content-section">
+            <div class="punishment-system">
+                <h2>Система Доган/Покарань</h2>
+                <p>На нашому сервері присутня система доган/попереджень/-5%!</p>
+                <p>Щоб зняти Догану/Попередження,-5%, вам потрібно виконати наступну роботу:</p>
+                <p>P.S. Термін дії всіх доказів становить 7 днів.</p>
+                
+                <h3>За що знімають:</h3>
+                <ul>
+                    <li>**2/2 доган** = Зняття з посади.</li>
+                    <li>**3/3 попереджень** = Догана.</li>
+                    <li>**2/2 доган** = Зняття з посади.</li>
+                </ul>
+
+                <h3>Зняти догану:</h3>
+                <ul>
+                    <li>1. Відповісти на **20 запитань** в каналі "Питання до модерації діскорду".</li>
+                    <li>2. Видати покарання **30 разів** (у каналі "🚫докази про покарання").</li>
+                    <li>3. На протязі **7 днів** робити онлайн зміни по **3:00 год**.</li>
+                    <li>4. Видати **10 попереджень** в каналі "🚫Попередження".</li>
+                </ul>
+
+                <h3>Зняти попередження:</h3>
+                <ul>
+                    <li>1. Відповісти на **15 запитань** в каналі "Питання до модерації діскорду".</li>
+                    <li>2. Видати покарання **20 разів** (у каналі "🚫докази про покарання").</li>
+                    <li>3. На протязі **4 днів** робити онлайн зміни по **2:30 год**.</li>
+                    <li>4. Видати **7 попереджень** в каналі "🚫Попередження".</li>
+                </ul>
+
+                <h3>Зняти -5%:</h3>
+                <ul>
+                    <li>1. Відповісти на **5 запитань** в каналі "Питання до модерації діскорду".</li>
+                    <li>2. Видати покарання **10 разів** (у каналі "🚫докази про покарання").</li>
+                    <li>3. На протязі **2 днів** робити онлайн зміни по **2 год**.</li>
+                    <li>4. Видати **4 попередження** в каналі "🚫Попередження".</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="norm-table" class="content-section">
+            <h2>Таблиця норм</h2>
+            <p>Переглянути повну таблицю норм можна за посиланням:</p>
+            <p><a href="https://docs.google.com/spreadsheets/d/1KopLWQfKGQaJ2jcEv4vih0KaCX_FbJN4NolgmJnKorc/edit?gid=853501440#gid=853501440" target="_blank">Перейти до таблиці</a></p>
+        </div>
+        <div id="inactive-request" class="content-section"><h2>Заявка на неактив</h2><p>Тут буде форма або інструкції для подачі заявки на неактивність.</p></div>
+        <div id="personnel" class="content-section">
+            <h2>Особовий склад</h2>
+            <p>Команда проєкту Ukraine GTA 5</p>
+            <ul class="team-list">
+                <li class="team-member-card">
+                    <h3>Maxim Myrhorodskyi</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Danil Barrington</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Tyrell Reiss</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Vova Nolan</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Tessa Maccalister</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Mackenzie Maccalister</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Kevin Maccalister</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Oleksiy Stalker</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Mashyla Clark</h3>
+                </li>
+                <li class="team-member-card">
+                    <h3>Alan Viego</h3>
+                </li>
+            </ul>
+        </div>
+        <div id="commands" class="content-section">
+            <div class="commands-section">
+                <h2>Команди</h2>
+                <p>Вітаю, шановний модераторе! У цьому розділі ти можеш ознайомитися з командами, які доступні для модерації Discord.</p>
+                
+                <h3>Команди для видачі покарань:</h3>
+                <p>Ви можете використовувати наступні літери для зазначення терміну покарання:</p>
+                <ul>
+                    <li>**m** - видати мут у хвилинах</li>
+                    <li>**h** - видати мут у годинах</li>
+                    <li>**d** - видати бан у днях</li>
+                </ul>
+
+                <h3>Приклади команд:</h3>
+                <div class="command-example">
+                    !mute @parkhyts 30m P.2<br>
+                    !mute @parkhyts 2h P.1<br>
+                    !ban @parkhyts 15d P.11
+                </div>
+                <p>Так само видавайте покарання, використовуючи ID користувача.</p>
+            </div>
+        </div>
+        <div id="regulations" class="content-section"><h2>Регламенти</h2><p>Тут буде загальний список регламентів.</p></div>
+        <div id="faq" class="content-section"><h2>F.A.Q</h2><p>Тут будуть відповіді на часті запитання.</p></div>
+        <div id="info" class="content-section"><h2>Інформація</h2><p>Тут буде загальна інформація.</p></div>
+        <div id="social-media" class="content-section">
+            <div class="social-media-content">
+                <h2>Соціальні мережі</h2>
+                <p>Зв'язатися з розробником по технічним питанням: <a href="https://t.me/Nazarko_Parkhyts" target="_blank">@Nazarko_Parkhyts</a></p>
+                <p>Telegarm Технічної підтримки UKRAINE GTA V - <a href="https://t.me/ukrainegta5bot" target="_blank">@ukrainegta5bot</a></p>
+                <p>Форум UKRAINE GTA V - <a href="https://forum.ukraine-gta5.com.ua/" target="_blank">https://forum.ukraine-gta5.com.ua/</a></p>
+                <p>Головна сторінка - <a href="https://ukraine-gta5.com.ua/" target="_blank">https://ukraine-gta5.com.ua/</a></p>
+                <p>Discord UKRAINE GTA V - <a href="https://discord.gg/cXKhA8zB" target="_blank">https://discord.gg/cXKhA8zB</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; 2025 Ukraine GTA 5 | Discord Moderator.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const themeToggleBtn = document.getElementById('theme-toggle');
+
+            const initialActiveLink = document.querySelector('.nav-link[data-target="home"]');
+            const initialActiveSection = document.getElementById('home');
+            if (initialActiveLink && initialActiveSection) {
+                initialActiveLink.classList.add('active');
+                initialActiveSection.classList.add('active');
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    const targetId = link.getAttribute('data-target');
+                    if (targetId) {
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            targetSection.classList.add('active');
+                        }
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            const dailyTips = [
+                "Завжди зберігайте спокій та професіоналізм у спілкуванні з гравцями.",
+                "Пам'ятайте про правила серверу. Вони є основою вашої роботи.",
+                "Використовуйте стандартні відповіді та шаблони, щоб економити час.",
+                "Слідкуйте за новими оновленнями та змінами в регламенті.",
+                "Регулярно перевіряйте канал з оголошеннями для модераторів.",
+                "Співпрацюйте з іншими модераторами. Командна робота — ключ до успіху!"
+            ];
+            const randomTip = dailyTips[Math.floor(Math.random() * dailyTips.length)];
+            document.getElementById('daily-tip-text').textContent = randomTip;
+
+            themeToggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('light-theme');
+            });
+        });
+    </script>
+</body>
+</html>
